@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise AI Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="logo">✳</span><div>Enterprise AI<small>Research assistant</small></div></div>
+  <nav><button class="nav active" data-view="chat">◆ <span>Assistant</span></button><button class="nav" data-view="memory">◉ <span>Memory</span></button><button class="nav" data-view="metrics">▥ <span>Evaluation metrics</span></button></nav>
+  <section class="connections"><h3>Connected sources</h3><div id="sources"></div></section>
+  <div id="mode" class="mode">Connecting…</div>
+</aside>
+<main>
+<header><div><h1 id="heading">Research workspace</h1><p id="subtitle">Investigate live sources and explore cited insights.</p></div><span class="status"><i></i> System online</span></header>
+<section id="chat" class="view">
+  <div class="intro" id="intro"><span class="hero-icon">✳</span><h2>What would you like to investigate?</h2><p>Ask a project question across your connected sources.</p>
+  <div class="suggestions">
+    <button data-prompt="Summarize Project X this quarter and identify major risks">Summarize Project X<span>Quarterly progress and risks →</span></button>
+    <button data-prompt="What deadlines changed for Project X?">Review deadline changes<span>Milestones and blockers →</span></button>
+    <button data-prompt="Remember that Project X is our highest priority">Save important context<span>Persistent memory →</span></button>
+  </div></div>
+  <div id="messages" aria-live="polite"></div>
+  <form id="chat-form"><label class="sr" for="question">Research question</label><textarea id="question" placeholder="Ask about projects, risks, or deadlines…" rows="2" maxlength="4000" required></textarea><button id="send" type="submit">Send ↑</button></form>
+  <p class="footnote">Answers are based on retrieved sources. Review citations before acting.</p>
+</section>
+<section id="memory" class="view hidden"><h2>Persistent memory</h2><p>Context saved for this browser session.</p><div id="memory-content" class="panel"></div></section>
+<section id="metrics" class="view hidden"><h2>Execution metrics</h2><p>Observed results from your recent assistant runs.</p><div id="metric-content"></div></section>
+</main>
+<aside class="details"><h2>Execution trace</h2><p>Follow the planner, retrieval process, and checks.</p><div id="trace"><div class="empty">Run a query to view its execution steps.</div></div><h2>Evidence</h2><div id="citations"><div class="empty">Sources will appear here.</div></div></aside>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
